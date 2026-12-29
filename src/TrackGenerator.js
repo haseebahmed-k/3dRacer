@@ -82,7 +82,7 @@ export class TrackGenerator {
     geo.setIndex(indices);
     geo.computeVertexNormals();
     const asphalt = this.makeAsphalt();
-    const road = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: asphalt, color: 0x74808f, roughness: 0.32, metalness: 0.26, side: THREE.DoubleSide }));
+    const road = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: asphalt, color: 0x5b646f, roughness: 0.84, metalness: 0.04, side: THREE.DoubleSide }));
     road.receiveShadow = true;
     road.frustumCulled = false;
     this.scene.add(road);
@@ -111,7 +111,7 @@ export class TrackGenerator {
       const y = Math.random() * 512;
       const glow = ctx.createLinearGradient(0, y, 512, y + 3);
       glow.addColorStop(0, 'rgba(130,180,220,0)');
-      glow.addColorStop(0.5, `rgba(130,180,220,${Math.random() * 0.08})`);
+      glow.addColorStop(0.5, `rgba(100,140,180,${Math.random() * 0.025})`);
       glow.addColorStop(1, 'rgba(130,180,220,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, y, 512, 4);
@@ -125,9 +125,9 @@ export class TrackGenerator {
 
   createRoadMarkings() {
     const dashGeo = new THREE.BoxGeometry(0.13, 0.025, 3.3);
-    const dashMat = new THREE.MeshStandardMaterial({ color: 0xe4ebed, emissive: 0x444955, roughness: 0.7 });
+    const dashMat = new THREE.MeshStandardMaterial({ color: 0xc2c8d0, emissive: 0x171b24, roughness: 0.82 });
     const edgeGeo = new THREE.BoxGeometry(0.12, 0.035, this.length / 70);
-    const edgeMat = new THREE.MeshStandardMaterial({ color: 0x9299a2, emissive: 0x272a35, roughness: 0.65 });
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0x69717e, emissive: 0x11151c, roughness: 0.86 });
     const redMat = new THREE.MeshStandardMaterial({ color: 0xff3458, emissive: 0x8d102a, emissiveIntensity: 0.65 });
     const blueMat = new THREE.MeshStandardMaterial({ color: 0x32dfff, emissive: 0x087aaf, emissiveIntensity: 0.7 });
     const dashes = new THREE.InstancedMesh(dashGeo, dashMat, 210);
@@ -185,9 +185,9 @@ export class TrackGenerator {
     const geo = new THREE.BoxGeometry(0.38, 0.8, 3.2);
     const materials = [0x252b38, 0x292f3d];
     const count = this.samples * 2;
-    const blocks = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0x2d3440, roughness: 0.64, metalness: 0.35 }), count);
+    const blocks = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0x171c25, roughness: 0.92, metalness: 0.06 }), count);
     const glowGeo = new THREE.BoxGeometry(0.07, 0.08, 3.2);
-    const glow = new THREE.InstancedMesh(glowGeo, new THREE.MeshStandardMaterial({ color: 0x28dff3, emissive: 0x0ab8ea, emissiveIntensity: 1.8, roughness: 0.26 }), count);
+    const glow = new THREE.InstancedMesh(glowGeo, new THREE.MeshStandardMaterial({ color: 0x126477, emissive: 0x07506b, emissiveIntensity: 0.5, roughness: 0.74, metalness: 0.05 }), count);
     const dummy = new THREE.Object3D();
     for (let i = 0; i < this.samples; i++) {
       const f = this.getFrame(i / this.samples * this.length);
