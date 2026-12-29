@@ -18,7 +18,7 @@ export class Engine {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.13;
+    this.renderer.toneMappingExposure = 0.86;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.scene = new THREE.Scene();
@@ -68,10 +68,10 @@ export class Engine {
   }
 
   setupLighting() {
-    this.scene.add(new THREE.HemisphereLight(0x8eb5ef, 0x161321, 1.05));
-    const ambient = new THREE.AmbientLight(0x5e718f, 0.38);
+    this.scene.add(new THREE.HemisphereLight(0x8eb5ef, 0x161321, 0.72));
+    const ambient = new THREE.AmbientLight(0x5e718f, 0.2);
     this.scene.add(ambient);
-    const sun = new THREE.DirectionalLight(0xd6e5ff, 2.5);
+    const sun = new THREE.DirectionalLight(0xd6e5ff, 1.65);
     sun.position.set(-90, 130, -65);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
@@ -82,10 +82,10 @@ export class Engine {
     sun.shadow.bias = -0.00018;
     sun.shadow.normalBias = 0.035;
     this.scene.add(sun);
-    const pink = new THREE.PointLight(0xff3284, 130, 115, 2);
+    const pink = new THREE.PointLight(0xff3284, 68, 115, 2);
     pink.position.set(33, 10, 14);
     this.scene.add(pink);
-    const cyan = new THREE.PointLight(0x16cfff, 125, 125, 2);
+    const cyan = new THREE.PointLight(0x16cfff, 72, 125, 2);
     cyan.position.set(-40, 12, -68);
     this.scene.add(cyan);
   }
@@ -95,13 +95,13 @@ export class Engine {
     const leanRig = new THREE.Group();
     group.add(leanRig);
     const paint = new THREE.MeshPhysicalMaterial({
-      color: mainColor, metalness: 0.68, roughness: 0.21, clearcoat: 1, clearcoatRoughness: 0.12,
-      emissive: mainColor, emissiveIntensity: 0.055
+      color: mainColor, metalness: 0.58, roughness: 0.31, clearcoat: 0.62, clearcoatRoughness: 0.24,
+      emissive: mainColor, emissiveIntensity: 0.025
     });
     const dark = new THREE.MeshStandardMaterial({ color: 0x10141c, metalness: 0.83, roughness: 0.3 });
     const rubber = new THREE.MeshStandardMaterial({ color: 0x090b10, roughness: 0.88 });
-    const chrome = new THREE.MeshStandardMaterial({ color: 0x9fb8ca, metalness: 0.92, roughness: 0.19 });
-    const accent = new THREE.MeshStandardMaterial({ color: accentColor, metalness: 0.55, roughness: 0.19, emissive: accentColor, emissiveIntensity: 0.32 });
+    const chrome = new THREE.MeshStandardMaterial({ color: 0x9fb8ca, metalness: 0.8, roughness: 0.32 });
+    const accent = new THREE.MeshStandardMaterial({ color: accentColor, metalness: 0.48, roughness: 0.28, emissive: accentColor, emissiveIntensity: 0.16 });
     const addMesh = (parent, geometry, material, position, scale = [1, 1, 1], rotation = [0, 0, 0]) => {
       const mesh = new THREE.Mesh(geometry, material);
       mesh.position.set(...position);
@@ -129,8 +129,8 @@ export class Engine {
     addMesh(leanRig, new THREE.SphereGeometry(0.29, 18, 14), paint, [0, 1.07, -0.56], [1.02, 0.78, 1.45]);
     addMesh(leanRig, new THREE.BoxGeometry(0.28, 0.28, 0.4), dark, [0, 1.05, 0.05]);
     addMesh(leanRig, new THREE.BoxGeometry(0.44, 0.065, 0.34), dark, [0, 1.48, 0.54], [0.7, 1, 1]);
-    const headlight = addMesh(leanRig, new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe4fbff, emissive: 0xa8e9ff, emissiveIntensity: 4 }), [0, 1.11, 1.0], [0.9, 0.68, 0.46]);
-    const tail = addMesh(leanRig, new THREE.BoxGeometry(0.24, 0.08, 0.08), new THREE.MeshStandardMaterial({ color: 0xff315a, emissive: 0xff1745, emissiveIntensity: 4 }), [0, 1.17, -1.19]);
+    const headlight = addMesh(leanRig, new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe4fbff, emissive: 0xa8e9ff, emissiveIntensity: 2 }), [0, 1.11, 1.0], [0.9, 0.68, 0.46]);
+    const tail = addMesh(leanRig, new THREE.BoxGeometry(0.24, 0.08, 0.08), new THREE.MeshStandardMaterial({ color: 0xff315a, emissive: 0xff1745, emissiveIntensity: 2.2 }), [0, 1.17, -1.19]);
     addMesh(leanRig, new THREE.CylinderGeometry(0.045, 0.07, 0.43, 10), chrome, [0.22, 0.72, -0.94], [1, 1, 1], [Math.PI / 2, 0.12, 0]);
     addMesh(leanRig, new THREE.CylinderGeometry(0.045, 0.07, 0.43, 10), chrome, [-0.22, 0.72, -0.94], [1, 1, 1], [Math.PI / 2, -0.12, 0]);
     const handle = addMesh(leanRig, new THREE.CylinderGeometry(0.045, 0.045, 0.82, 10), dark, [0, 1.21, 0.76], [1, 1, 1], [0, 0, Math.PI / 2]);
@@ -157,11 +157,11 @@ export class Engine {
     const glow = new THREE.PointLight(0x0abaff, 0, 8, 2);
     glow.position.set(0, 1, -1.3);
     leanRig.add(glow);
-    const light = new THREE.SpotLight(0xb8eaff, player ? 48 : 25, 100, Math.PI / 8, 0.65, 1.2);
+    const light = new THREE.SpotLight(0xb8eaff, player ? 24 : 13, 100, Math.PI / 8, 0.65, 1.2);
     light.position.set(0, 1.08, 1.1);
     light.target.position.set(0, 0, 30);
     group.add(light, light.target);
-    const underglow = new THREE.PointLight(accentColor, player ? 23 : 13, 5, 2);
+    const underglow = new THREE.PointLight(accentColor, player ? 10 : 6, 5, 2);
     underglow.position.set(0, 0.48, 0);
     leanRig.add(underglow);
     return { group, leanRig, wheels, headlight, tail, exhaustFlame, glow, light, player, handle };
@@ -395,7 +395,7 @@ export class Engine {
     this.playerBike.exhaustFlame.material.opacity = this.physics.boosting ? 0.88 : 0;
     this.playerBike.exhaustFlame.scale.set(0.8 + Math.random() * 0.55, 0.72 + Math.random() * 0.6, 0.8 + Math.random() * 0.6);
     this.playerBike.glow.intensity = this.physics.boosting ? 10 : 0;
-    this.playerBike.tail.material.emissiveIntensity = this.input.brake ? 7 : 3.5;
+    this.playerBike.tail.material.emissiveIntensity = this.input.brake ? 4 : 2.2;
 
     this.rivals.forEach((rival) => {
       const rivalFrame = this.track.getFrame(rival.distance);

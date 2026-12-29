@@ -28,8 +28,8 @@ export class PostProcessing {
   constructor(renderer, scene, camera) {
     this.composer = new EffectComposer(renderer);
     this.composer.addPass(new RenderPass(scene, camera));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.8, 0.58, 0.76);
-    this.bloom.threshold = 0.72;
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.42, 0.48, 0.84);
+    this.bloom.threshold = 0.88;
     this.composer.addPass(this.bloom);
     this.speedPass = new ShaderPass(SpeedShader);
     this.composer.addPass(this.speedPass);
@@ -45,7 +45,7 @@ export class PostProcessing {
     this.speedPass.uniforms.uSpeed.value = this.speed / 78;
     this.speedPass.uniforms.uBoost.value = this.boost;
     this.speedPass.uniforms.uResolution.value.set(innerWidth, innerHeight);
-    this.bloom.strength = 0.65 + this.boost * 0.55 + Math.max(0, this.speed - 40) * 0.002;
+    this.bloom.strength = 0.34 + this.boost * 0.42 + Math.max(0, this.speed - 40) * 0.001;
   }
 
   render() {
