@@ -1,1 +1,67 @@
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a10" />
+    <meta name="description" content="Night Run — a neon-soaked 3D motorcycle racing experience." />
+    <title>NIGHT RUN — Midnight Circuit</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-DcJNtF26.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-jL_Rn6cx.css">
+  </head>
+  <body>
+    <div id="game">
+      <canvas id="scene" aria-label="3D motorcycle racing game"></canvas>
+      <div class="screen-vignette"></div>
+      <div id="menu" class="overlay">
+        <header class="topbar">
+          <a class="wordmark" href="#" aria-label="Night Run home"><span class="brand-mark">N</span>NIGHT<span class="wordmark-dim">/RUN</span></a>
+          <div class="top-meta"><span class="live-dot"></span> MIDNIGHT CIRCUIT <span class="meta-divider">/</span> TOKYO, JP</div>
+          <div class="top-index">RACE&nbsp; 001 <span>—</span> 2025</div>
+        </header>
+        <main class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> AFTER DARK, WE RIDE <span class="eyebrow-line"></span></div>
+            <h1>OWN THE<br /><span class="title-outline">NIGHT</span><span class="title-period">.</span></h1>
+            <p class="hero-description">One circuit. No second chances.<br />Take the city at full throttle.</p>
+            <div class="hero-actions">
+              <button id="start-button" class="start-button"><span>START YOUR ENGINE</span><span class="button-arrow">↗</span></button>
+              <div class="race-spec"><span class="spec-label">RACE FORMAT</span><span>3 LAPS <i>·</i> 3 RIDERS</span></div>
+            </div>
+            <div class="controls-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="hint-label">TO RIDE</span><span class="hint-spacer"></span><span class="key key-wide">SHIFT</span><span class="hint-label">NITRO</span></div>
+          </div>
+          <div class="hero-side">
+            <div class="side-kicker">CIRCUIT&nbsp; 01</div>
+            <div class="track-name">SHINJUKU<br />EXPRESSWAY</div>
+            <div class="side-rule"></div>
+            <div class="track-stats"><div><span>DISTANCE</span><b>4.2 <small>KM</small></b></div><div><span>CONDITIONS</span><b>WET <small>·</small> NIGHT</b></div><div><span>RECORD LAP</span><b>01:42<small>.086</small></b></div></div>
+            <div class="side-note"><span class="live-dot"></span> LIGHTS ARE GREEN</div>
+          </div>
+          <div class="hero-bottom"><span>01 — 03 &nbsp; / &nbsp; NIGHT SERIES</span><span class="scroll-note">PRESS START TO ENTER THE GRID <span>↓</span></span><span>© NIGHT RUN MOTORSPORT</span></div>
+        </main>
+      </div>
+      <div id="race-ui" class="race-ui hidden">
+        <div class="hud-top">
+          <div class="hud-brand"><span class="brand-mark">N</span><span>NIGHT<span>/RUN</span></span></div>
+          <div class="lap-card"><span class="hud-label">LAP</span><span id="lap-value" class="lap-value">1<span> / 3</span></span></div>
+          <div class="position-card"><span class="hud-label">POSITION</span><span id="position-value" class="position-value">1<span>ST</span></span></div>
+          <div class="timer-card"><span class="hud-label">LAP TIME</span><span id="timer-value" class="timer-value">00:00<span>.00</span></span></div>
+          <button id="pause-button" class="pause-button" aria-label="Pause race"><span></span><span></span></button>
+        </div>
+        <div id="countdown" class="countdown hidden">3</div>
+        <div class="hud-bottom">
+          <div class="speed-block"><div class="speed-value"><span id="speed-value">000</span><span class="speed-unit">KM/H</span></div><div class="speed-track"><span id="speed-fill"></span></div><div class="gear-readout">GEAR <b id="gear-value">1</b><span class="gear-divider">/</span><span class="rpm-label">RPM</span><b id="rpm-value">1,200</b></div></div>
+          <div id="nitro-block" class="nitro-block"><div class="nitro-label"><span>NITROUS</span><span id="nitro-pct">100%</span></div><div class="nitro-track"><span id="nitro-fill"></span></div><div class="nitro-status" id="nitro-status">HOLD SHIFT TO ENGAGE</div></div>
+          <div class="race-message" id="race-message"><span class="message-mark">✳</span><span id="message-text">KEEP IT CLEAN</span></div>
+          <div class="minimap"><div class="map-label">CIRCUIT MAP <span>01</span></div><svg viewBox="0 0 152 88" role="img" aria-label="Circuit map"><path class="map-track" d="M20 54 C14 40 22 24 42 20 L92 13 C119 9 137 23 132 43 L126 60 C121 72 108 76 89 74 L43 70 C32 69 24 65 20 54Z"/><path class="map-glow" d="M20 54 C14 40 22 24 42 20 L92 13 C119 9 137 23 132 43 L126 60 C121 72 108 76 89 74 L43 70 C32 69 24 65 20 54Z"/><circle id="map-rider" cx="21" cy="54" r="3.5"/></svg><div class="map-footer"><span><i class="map-player"></i> YOU</span><span><i class="map-rival"></i> RIVALS</span></div></div>
+        </div>
+        <div class="race-hint" id="race-hint"><span>W</span><span>A</span><span>S</span><span>D</span><b>RIDE</b><span class="hint-or">·</span><span class="hint-key">SPACE</span><b>WHEELIE</b><span class="hint-or">·</span><span class="hint-key">SHIFT</span><b>BOOST</b></div>
+        <div id="pause-overlay" class="modal hidden"><div class="modal-eyebrow">RACE PAUSED</div><h2>TAKE A<br /><span>BREATHER.</span></h2><button id="resume-button" class="start-button"><span>BACK TO THE RACE</span><span class="button-arrow">↗</span></button><div class="pause-tip">PRESS <b>ESC</b> TO RESUME</div></div>
+        <div id="results-overlay" class="modal hidden"><div class="modal-eyebrow">MIDNIGHT CIRCUIT &nbsp; / &nbsp; RESULTS</div><h2 id="result-title">RACE<br /><span>COMPLETE.</span></h2><div class="result-stats"><div><span>FINISH</span><b id="result-position">1ST</b></div><div><span>BEST LAP</span><b id="result-time">00:00.00</b></div><div><span>TOP SPEED</span><b id="result-speed">000 <small>KM/H</small></b></div></div><button id="replay-button" class="start-button"><span>RIDE AGAIN</span><span class="button-arrow">↗</span></button></div>
+      </div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="loading" class="loading"><span class="brand-mark">N</span><span>PREPARING THE GRID</span><i></i></div>
+    </div>
+  </body>
+</html>
