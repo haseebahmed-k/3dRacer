@@ -94,14 +94,17 @@ export class Engine {
     const group = new THREE.Group();
     const leanRig = new THREE.Group();
     group.add(leanRig);
+
     const paint = new THREE.MeshPhysicalMaterial({
-      color: mainColor, metalness: 0.58, roughness: 0.31, clearcoat: 0.62, clearcoatRoughness: 0.24,
+      color: mainColor, metalness: 0.72, roughness: 0.24, clearcoat: 0.86, clearcoatRoughness: 0.18,
       emissive: mainColor, emissiveIntensity: 0.025
     });
     const dark = new THREE.MeshStandardMaterial({ color: 0x10141c, metalness: 0.83, roughness: 0.3 });
-    const rubber = new THREE.MeshStandardMaterial({ color: 0x090b10, roughness: 0.88 });
-    const chrome = new THREE.MeshStandardMaterial({ color: 0x9fb8ca, metalness: 0.8, roughness: 0.32 });
+    const rubber = new THREE.MeshStandardMaterial({ color: 0x08090b, roughness: 0.92 });
+    const chrome = new THREE.MeshStandardMaterial({ color: 0xc3d1d8, metalness: 0.92, roughness: 0.19 });
+    const blackChrome = new THREE.MeshStandardMaterial({ color: 0x222832, metalness: 0.78, roughness: 0.24 });
     const accent = new THREE.MeshStandardMaterial({ color: accentColor, metalness: 0.48, roughness: 0.28, emissive: accentColor, emissiveIntensity: 0.16 });
+
     const addMesh = (parent, geometry, material, position, scale = [1, 1, 1], rotation = [0, 0, 0]) => {
       const mesh = new THREE.Mesh(geometry, material);
       mesh.position.set(...position);
@@ -112,40 +115,99 @@ export class Engine {
       parent.add(mesh);
       return mesh;
     };
-    const torus = new THREE.TorusGeometry(0.42, 0.115, 12, 24);
+
+    // Heavy cruiser proportions: large tyres, fat fork, low saddle and chrome vee-twin engine.
+    const torus = new THREE.TorusGeometry(0.48, 0.135, 14, 32);
     const wheels = [];
     for (const z of [-0.94, 0.88]) {
       const wheel = addMesh(leanRig, torus, rubber, [0, 0.49, z], [1, 1, 1], [Math.PI / 2, 0, 0]);
-      const hub = addMesh(leanRig, new THREE.CylinderGeometry(0.23, 0.23, 0.21, 16), chrome, [0, 0.49, z], [1, 1, 1], [Math.PI / 2, 0, 0]);
-      const hub2 = addMesh(leanRig, new THREE.CylinderGeometry(0.095, 0.095, 0.25, 12), dark, [0, 0.49, z], [1, 1, 1], [Math.PI / 2, 0, 0]);
+      const hub = addMesh(leanRig, new THREE.CylinderGeometry(0.27, 0.27, 0.22, 20), chrome, [0, 0.49, z], [1, 1, 1], [Math.PI / 2, 0, 0]);
+      const hub2 = addMesh(leanRig, new THREE.CylinderGeometry(0.11, 0.11, 0.27, 12), dark, [0, 0.49, z], [1, 1, 1], [Math.PI / 2, 0, 0]);
+      for (const angle of [0, Math.PI / 3, (Math.PI * 2) / 3, Math.PI, (Math.PI * 4) / 3, (Math.PI * 5) / 3]) {
+        addMesh(leanRig, new THREE.BoxGeometry(0.025, 0.5, 0.018), chrome,
+          [0, 0.49, z], [1, 1, 1], [Math.PI / 2, angle, 0]);
+      }
       wheels.push(wheel, hub, hub2);
     }
-    addMesh(leanRig, new THREE.CylinderGeometry(0.045, 0.06, 0.76, 10), chrome, [0, 0.8, 0.45], [1, 1, 1], [-0.24, 0, 0]);
-    addMesh(leanRig, new THREE.CylinderGeometry(0.035, 0.045, 0.73, 10), chrome, [0, 0.81, -0.54], [1, 1, 1], [0.27, 0, 0]);
-    addMesh(leanRig, new THREE.CylinderGeometry(0.2, 0.27, 0.52, 12), dark, [0, 0.77, -0.03]);
-    addMesh(leanRig, new THREE.CylinderGeometry(0.18, 0.23, 0.27, 12), chrome, [0, 0.78, -0.02], [1, 1, 0.75]);
-    addMesh(leanRig, new THREE.BoxGeometry(0.4, 0.25, 0.32), accent, [0, 0.91, 0.02]);
-    addMesh(leanRig, new THREE.SphereGeometry(0.34, 20, 14), paint, [0, 1.05, 0.49], [0.79, 0.62, 1.6], [-0.12, 0, 0]);
-    addMesh(leanRig, new THREE.SphereGeometry(0.29, 18, 14), paint, [0, 1.07, -0.56], [1.02, 0.78, 1.45]);
-    addMesh(leanRig, new THREE.BoxGeometry(0.28, 0.28, 0.4), dark, [0, 1.05, 0.05]);
-    addMesh(leanRig, new THREE.BoxGeometry(0.44, 0.065, 0.34), dark, [0, 1.48, 0.54], [0.7, 1, 1]);
-    const headlight = addMesh(leanRig, new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe4fbff, emissive: 0xa8e9ff, emissiveIntensity: 2 }), [0, 1.11, 1.0], [0.9, 0.68, 0.46]);
-    const tail = addMesh(leanRig, new THREE.BoxGeometry(0.24, 0.08, 0.08), new THREE.MeshStandardMaterial({ color: 0xff315a, emissive: 0xff1745, emissiveIntensity: 2.2 }), [0, 1.17, -1.19]);
-    addMesh(leanRig, new THREE.CylinderGeometry(0.045, 0.07, 0.43, 10), chrome, [0.22, 0.72, -0.94], [1, 1, 1], [Math.PI / 2, 0.12, 0]);
-    addMesh(leanRig, new THREE.CylinderGeometry(0.045, 0.07, 0.43, 10), chrome, [-0.22, 0.72, -0.94], [1, 1, 1], [Math.PI / 2, -0.12, 0]);
-    const handle = addMesh(leanRig, new THREE.CylinderGeometry(0.045, 0.045, 0.82, 10), dark, [0, 1.21, 0.76], [1, 1, 1], [0, 0, Math.PI / 2]);
-    addMesh(leanRig, new THREE.SphereGeometry(0.16, 16, 12), paint, [0, 1.43, -0.65], [0.65, 1.1, 0.9]);
+
+    // Telescopic fork and fat front fender.
+    for (const side of [-1, 1]) {
+      addMesh(leanRig, new THREE.CylinderGeometry(0.052, 0.052, 1.18, 12), chrome,
+        [side * 0.14, 1.03, 0.72], [1, 1, 1], [-0.28, 0, 0]);
+    }
+    addMesh(leanRig, new THREE.TorusGeometry(0.5, 0.055, 10, 28, Math.PI),
+      paint, [0, 0.65, 0.89], [1, 1, 0.52], [0, 0, 0]);
+
+    // Twin engine cylinders, cooling fins and the transmission block.
+    addMesh(leanRig, new THREE.BoxGeometry(0.62, 0.38, 0.62), blackChrome, [0, 0.82, -0.02]);
+    for (const side of [-1, 1]) {
+      addMesh(leanRig, new THREE.CylinderGeometry(0.21, 0.21, 0.43, 18), paint,
+        [side * 0.25, 1.03, 0.13], [1, 1, 0.72], [0, 0, side * -0.48]);
+      addMesh(leanRig, new THREE.CylinderGeometry(0.075, 0.075, 0.48, 12), chrome,
+        [side * 0.25, 1.04, 0.36], [1, 1, 1], [Math.PI / 2, 0, 0]);
+      for (let fin = -3; fin <= 3; fin++) {
+        addMesh(leanRig, new THREE.TorusGeometry(0.22, 0.012, 6, 18), chrome,
+          [side * 0.25, 1.03 + fin * 0.052, 0.13], [1, 1, 0.72], [side * -0.48, 0, 0]);
+      }
+    }
+    addMesh(leanRig, new THREE.CylinderGeometry(0.095, 0.095, 0.34, 14), dark,
+      [0, 0.56, -0.12], [1, 1, 1], [Math.PI / 2, 0, 0]);
+
+    // Sculpted tank, solo seat and rear fender.
+    addMesh(leanRig, new THREE.SphereGeometry(0.38, 24, 16), paint,
+      [0, 1.19, 0.12], [1.05, 0.82, 1.55], [-0.08, 0, 0]);
+    addMesh(leanRig, new THREE.SphereGeometry(0.24, 18, 12), dark,
+      [0, 1.23, -0.56], [1.05, 0.58, 1.4]);
+    addMesh(leanRig, new THREE.SphereGeometry(0.31, 18, 12), paint,
+      [0, 0.88, -0.91], [1.05, 0.45, 1.25]);
+    addMesh(leanRig, new THREE.CylinderGeometry(0.035, 0.035, 0.9, 10), chrome,
+      [0.34, 0.78, -0.68], [1, 1, 1], [0, 0, -0.5]);
+    addMesh(leanRig, new THREE.CylinderGeometry(0.035, 0.035, 0.9, 10), chrome,
+      [-0.34, 0.78, -0.68], [1, 1, 1], [0, 0, 0.5]);
+
+    // Curved chrome exhausts and round headlight.
+    for (const side of [-1, 1]) {
+      addMesh(leanRig, new THREE.TorusGeometry(0.43, 0.045, 8, 22, Math.PI * 0.72),
+        chrome, [side * 0.28, 0.58, -0.35], [1, 0.9, 1.55], [0, 0, side * 0.42]);
+      addMesh(leanRig, new THREE.CylinderGeometry(0.07, 0.07, 0.58, 12), chrome,
+        [side * 0.36, 0.45, -0.92], [1, 1, 1], [Math.PI / 2, 0, 0]);
+    }
+    const headlight = addMesh(leanRig, new THREE.SphereGeometry(0.17, 20, 14),
+      new THREE.MeshStandardMaterial({ color: 0xf3fbff, emissive: 0xc8efff, emissiveIntensity: 2.8 }),
+      [0, 1.18, 1.02], [1.1, 1.1, 0.48]);
+    addMesh(leanRig, new THREE.CylinderGeometry(0.19, 0.19, 0.08, 20), chrome,
+      [0, 1.18, 0.98], [1, 1, 1], [Math.PI / 2, 0, 0]);
+    const tail = addMesh(leanRig, new THREE.SphereGeometry(0.09, 12, 8),
+      new THREE.MeshStandardMaterial({ color: 0xff315a, emissive: 0xff1745, emissiveIntensity: 2.8 }),
+      [0, 1.02, -1.25], [1.25, 0.55, 0.55]);
+
+    // Wide handlebar and forward controls.
+    const handle = addMesh(leanRig, new THREE.CylinderGeometry(0.035, 0.035, 1.05, 12), chrome,
+      [0, 1.52, 0.72], [1, 1, 1], [0, 0, Math.PI / 2]);
+    addMesh(leanRig, new THREE.CylinderGeometry(0.04, 0.04, 0.26, 10), dark,
+      [0.5, 1.52, 0.72], [1, 1, 1], [0, 0, Math.PI / 2]);
+    addMesh(leanRig, new THREE.CylinderGeometry(0.04, 0.04, 0.26, 10), dark,
+      [-0.5, 1.52, 0.72], [1, 1, 1], [0, 0, Math.PI / 2]);
+    for (const side of [-1, 1]) {
+      addMesh(leanRig, new THREE.CylinderGeometry(0.025, 0.025, 0.22, 10), chrome,
+        [side * 0.38, 0.78, 0.28], [1, 1, 1], [0, 0, Math.PI / 2]);
+    }
 
     const rider = new THREE.Group();
     leanRig.add(rider);
-    const suit = new THREE.MeshStandardMaterial({ color: player ? 0x121923 : 0x171520, roughness: 0.76, metalness: 0.12 });
-    addMesh(rider, new THREE.CapsuleGeometry(0.26, 0.62, 5, 10), suit, [0, 1.64, -0.12], [0.84, 1, 0.75], [0.62, 0, 0]);
-    addMesh(rider, new THREE.SphereGeometry(0.235, 16, 14), dark, [0, 2.03, 0.19], [0.93, 0.9, 0.95]);
-    const visor = addMesh(rider, new THREE.SphereGeometry(0.15, 12, 10), accent, [0, 2.055, 0.33], [1.1, 0.52, 0.46]);
+    const suit = new THREE.MeshStandardMaterial({ color: player ? 0x171a20 : 0x18131a, roughness: 0.72, metalness: 0.14 });
+    addMesh(rider, new THREE.CapsuleGeometry(0.27, 0.58, 5, 12), suit,
+      [0, 1.62, -0.08], [0.88, 1, 0.76], [0.42, 0, 0]);
+    addMesh(rider, new THREE.SphereGeometry(0.23, 16, 14), dark,
+      [0, 2.03, 0.28], [0.93, 0.9, 0.95]);
+    const visor = addMesh(rider, new THREE.SphereGeometry(0.15, 12, 10), accent,
+      [0, 2.055, 0.42], [1.1, 0.52, 0.46]);
     visor.material.emissiveIntensity = 0.45;
     for (const side of [-1, 1]) {
-      addMesh(rider, new THREE.CapsuleGeometry(0.07, 0.51, 4, 8), suit, [side * 0.26, 1.64, 0.27], [1, 1, 1], [1.08, 0, side * -0.16]);
-      addMesh(rider, new THREE.CapsuleGeometry(0.075, 0.32, 4, 8), suit, [side * 0.18, 1.05, -0.37], [1, 1, 1], [-0.8, 0, side * 0.1]);
+      addMesh(rider, new THREE.CapsuleGeometry(0.075, 0.55, 5, 8), suit,
+        [side * 0.25, 1.55, 0.34], [1, 1, 1], [1.28, 0, side * -0.12]);
+      addMesh(rider, new THREE.CapsuleGeometry(0.085, 0.38, 5, 8), suit,
+        [side * 0.22, 1.02, -0.25], [1, 1, 1], [-0.68, 0, side * 0.12]);
     }
     const exhaustFlame = new THREE.Mesh(
       new THREE.ConeGeometry(0.12, 0.9, 10),

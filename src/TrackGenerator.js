@@ -268,7 +268,7 @@ export class TrackGenerator {
 
     const lampGeo = new THREE.CylinderGeometry(0.055, 0.09, 7.5, 6);
     const lampMat = new THREE.MeshStandardMaterial({ color: 0x414b60, metalness: 0.75, roughness: 0.35 });
-    const lampHeadGeo = new THREE.BoxGeometry(0.3, 0.1, 1.15);
+    const lampHeadGeo = new THREE.SphereGeometry(0.16, 16, 12);
     const lampHeadMat = new THREE.MeshStandardMaterial({ color: 0xd4f5ff, emissive: 0x8bdcff, emissiveIntensity: 3.1 });
     const lamps = new THREE.InstancedMesh(lampGeo, lampMat, 100);
     const lampHeads = new THREE.InstancedMesh(lampHeadGeo, lampHeadMat, 100);
